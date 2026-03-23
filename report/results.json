@@ -523,7 +523,7 @@
       ],
       "path_length": 128,
       "nodes_explored": 665,
-      "execution_time_ms": 0.5321999778971076,
+      "execution_time_ms": 1.5353999915532768,
       "branching_factor": 1.021318,
       "solution_found": true
     },
@@ -1050,7 +1050,7 @@
       ],
       "path_length": 128,
       "nodes_explored": 465,
-      "execution_time_ms": 0.37629998405463994,
+      "execution_time_ms": 1.0163999977521598,
       "branching_factor": 1.017186,
       "solution_found": true
     },
@@ -1593,7 +1593,7 @@
       ],
       "path_length": 132,
       "nodes_explored": 402,
-      "execution_time_ms": 0.4354999982751906,
+      "execution_time_ms": 1.199799997266382,
       "branching_factor": 1.014619,
       "solution_found": true
     },
@@ -2120,7 +2120,7 @@
       ],
       "path_length": 128,
       "nodes_explored": 240,
-      "execution_time_ms": 0.25159999495372176,
+      "execution_time_ms": 0.6656000041402876,
       "branching_factor": 1.008954,
       "solution_found": true
     },
@@ -2647,7 +2647,7 @@
       ],
       "path_length": 128,
       "nodes_explored": 600,
-      "execution_time_ms": 0.8175999973900616,
+      "execution_time_ms": 2.3390999995172024,
       "branching_factor": 1.020148,
       "solution_found": true
     },
@@ -3174,7 +3174,7 @@
       ],
       "path_length": 128,
       "nodes_explored": 547,
-      "execution_time_ms": 0.745700002880767,
+      "execution_time_ms": 2.1342000109143555,
       "branching_factor": 1.019085,
       "solution_found": true
     }

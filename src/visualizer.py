@@ -96,6 +96,9 @@ class MazeVisualizer:
         self.heuristic_buttons: list[dict] = []
         self.load_button: dict = {}
         self.step_button: dict = {}
+        self.toggle_walls_button: dict = {}
+
+        self.walls_inverted = False
 
         self._recompute_grid_layout()
 
@@ -106,10 +109,29 @@ class MazeVisualizer:
         self.start = start
         self.goal = goal
         self.maze_path = path
+        self.walls_inverted = False
         self._recompute_grid_layout()
         self._render_base_grid_surface()
         self._reset_animation_state()
         self.message = f"Laberinto cargado: {path}"
+        self._start_solver()
+
+    def _toggle_walls(self) -> None:
+        """Toggle walls and free spaces (invert 0s and 1s in grid)."""
+        for row_idx, row in enumerate(self.grid):
+            for col_idx, value in enumerate(row):
+                # Only toggle if it's a wall (1) or free space (0)
+                # Keep start (2) and goal (3) unchanged
+                if value == 0:
+                    self.grid[row_idx][col_idx] = 1
+                elif value == 1:
+                    self.grid[row_idx][col_idx] = 0
+
+        self.walls_inverted = not self.walls_inverted
+        self._render_base_grid_surface()
+        self._reset_animation_state()
+        state = "activado" if self.walls_inverted else "desactivado"
+        self.message = f"Toggle de muros {state}"
         self._start_solver()
 
     def _recompute_grid_layout(self) -> None:
@@ -503,6 +525,11 @@ class MazeVisualizer:
             self.step_requests = 0
             state = "ACTIVO" if self.step_mode else "INACTIVO"
             self.message = f"Modo paso a paso {state}"
+            return
+
+        if self.toggle_walls_button and self.toggle_walls_button["rect"].collidepoint(mouse_pos):
+            self._toggle_walls()
+            return
 
     def _open_file_dialog_and_load(self) -> None:
         """Open file dialog and load selected maze path."""
@@ -568,6 +595,10 @@ class MazeVisualizer:
         self.step_button = {
             "label": "Paso: OFF",
             "rect": pygame.Rect(120, bottom_y, 100, BOTTOM_BAR_HEIGHT - 4),
+        }
+        self.toggle_walls_button = {
+            "label": "Toggle Muros",
+            "rect": pygame.Rect(232, bottom_y, 130, BOTTOM_BAR_HEIGHT - 4),
         }
 
     def _render_base_grid_surface(self) -> None:
@@ -690,6 +721,7 @@ class MazeVisualizer:
         self.step_button["label"] = f"Paso: {'ON' if self.step_mode else 'OFF'}"
         self._draw_button(self.load_button["rect"], self.load_button["label"], False)
         self._draw_button(self.step_button["rect"], self.step_button["label"], self.step_mode)
+        self._draw_button(self.toggle_walls_button["rect"], self.toggle_walls_button["label"], self.walls_inverted)
 
     def _draw_button(self, rect: pygame.Rect, label: str, active: bool) -> None:
         """Draw one rectangular button with centered label."""
@@ -735,6 +767,7 @@ class MazeVisualizer:
             f"Longitud del camino: {self.path_length_live}",
             f"Tiempo de ejecucion: {self.execution_time_live_ms:.2f} ms",
             f"Modo paso: {'ON' if self.step_mode else 'OFF'}",
+            f"Toggle muros: {'ACTIVO' if self.walls_inverted else 'INACTIVO'}",
             f"Estado: {self.message}",
         ]
 
@@ -748,6 +781,7 @@ class MazeVisualizer:
             "Controles:",
             "- Click arriba para reejecutar",
             "- Click en Cargar para abrir",
+            "- Click en Toggle para invertir",
             "- Espacio avanza un paso",
             "  cuando Modo paso esta ON",
         ]
