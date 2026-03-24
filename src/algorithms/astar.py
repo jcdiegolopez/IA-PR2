@@ -70,7 +70,7 @@ def solve(
                 heapq.heappush(heap, (f_score, tie_breaker, neighbor))
 
     path: list[Coord] = _reconstruct_path(parents, goal) if found else []
-    path_length = max(0, len(path) - 1)
+    path_length = max(0, len(path))
     elapsed_ms = (perf_counter() - t0) * 1000.0
 
     return {
